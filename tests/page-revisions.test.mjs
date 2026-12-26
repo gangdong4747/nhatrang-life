@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {currentModel,collectSnapshots,reconcile} from '../scripts/sync-page-revisions.mjs';
+const initial=currentModel();
+const previous=reconcile(collectSnapshots(initial),{},'2026-11-01T08:00:00Z');
+const changed=model=>{const next=reconcile(collectSnapshots(model),previous,'2026-11-01T09:00:00Z');return Object.keys(next).filter(route=>next[route].hash!==previous[route]?.hash).sort();};
+test('a rebuild without edits keeps dates stable',()=>assert.deepEqual(changed(initial),[]));
+test('writing a category hub only updates that page',()=>{const model=structuredClone(initial);model.hubContents['/ho-chi-minh/karaoke']={intro:'운영자가 제공한 호치민 가라오케 원고',sections:[]};assert.deepEqual(changed(model),['/ho-chi-minh/karaoke']);});
+test('writing a regional hub keeps other cities unchanged',()=>{const model=structuredClone(initial);model.cityHubContents['vung-tau']={intro:'운영자가 제공한 붕따우 밤문화 원고',sections:[]};assert.deepEqual(changed(model),['/vung-tau']);});
+test('adding one venue updates its own page and matching category only',()=>{const model=structuredClone(initial);model.venues.push({city:'ho-chi-minh',category:'karaoke',slug:'test-venue',name:'검증용 업체',status:'draft'});assert.deepEqual(changed(model),['/ho-chi-minh/karaoke','/ho-chi-minh/karaoke/test-venue']);});

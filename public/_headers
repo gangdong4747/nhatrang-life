@@ -1,0 +1,13 @@
+# Versioned build output can be reused without re-downloading.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Stable editorial filenames may be replaced; keep their cache short.
+/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/hobung-mark.svg
+  Cache-Control: public, max-age=86400
+
+/hobung-watermark.svg
+  Cache-Control: public, max-age=86400
