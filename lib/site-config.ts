@@ -3,7 +3,7 @@ export const siteConfig = {
   alternateName: "NHA TRANG LIFE",
   url: "https://nhatrangnightlife.com",
   productionUrl: "https://nhatrangnightlife.com",
-  launchReady: false,
+  launchReady: true,
   lastUpdatedIso: "2026-12-26",
   lastUpdatedLabel: "2026.12",
   title: "나트랑 밤문화 31곳 총정리 | 현지 교민 나라팀장의 나트랑 라이프",

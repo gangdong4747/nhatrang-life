@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/site-config';
 
 export default function robots(): MetadataRoute.Robots {
-  // Keep crawling allowed so Google can read page-level robots meta tags (noindex until launchReady=true)
+  // Allow crawling so search engines can index the launched site.
   return {
     rules: [
       {
