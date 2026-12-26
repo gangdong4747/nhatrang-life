@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.homeDescription,
   robots: { index: siteConfig.launchReady, follow: true },
+  verification: { google: siteConfig.googleSiteVerification },
   alternates: { canonical: '/' },
   openGraph: {
     title: siteConfig.title,

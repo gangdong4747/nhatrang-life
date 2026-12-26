@@ -12,4 +12,5 @@ export const siteConfig = {
   location: "베트남 나트랑 (Nha Trang, Khánh Hòa)",
   kakaoUrl: "https://open.kakao.com/o/sh3EB6Zi",
   telegramUrl: "https://t.me/dnkingman",
+  googleSiteVerification: "GhVez4qVsuoVHulnxTwc6pk9Dg3gf6oJvbEEUJainvE",
 };
