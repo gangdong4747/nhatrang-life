@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BoardSearch } from '@/components/board-search';
+import { ContactFloat } from '@/components/contact-float';
 import { SiteBrand } from '@/components/site-brand';
 import { editorProfile } from '@/lib/editor-profile';
 import { allHubs, categoryOrder, featuredCategories, getSearchIndex } from '@/lib/nhatrang';
@@ -63,6 +64,7 @@ export function MagazineShell({ children }: { children: React.ReactNode }) {
           </p>
         </div>
       </footer>
+      <ContactFloat />
     </div>
   );
 }

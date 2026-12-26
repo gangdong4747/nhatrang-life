@@ -55,6 +55,16 @@
   --section-gap: clamp(36px, 5.5vw, 68px);
   --header-height: 72px;
 
+  --contact-kakao: #fee500;
+  --contact-kakao-ink: #191919;
+  --contact-telegram: #229ed9;
+  --contact-float-gap: 8px;
+  --contact-float-size: 48px;
+  --contact-float-inset: 12px;
+  --contact-float-clearance: calc(
+    var(--contact-float-size) * 2 + var(--contact-float-gap) + var(--contact-float-inset) + 16px
+  );
+
   color-scheme: light;
 }
 
@@ -1779,7 +1789,7 @@ img {
 /* Footer */
 .site-footer {
   margin-top: clamp(48px, 7vw, 84px);
-  padding: 36px 0 44px;
+  padding: 36px 0 calc(44px + var(--contact-float-clearance) + env(safe-area-inset-bottom, 0px));
   background: #0b2d38;
   color: #dce9ec;
 }
@@ -1835,6 +1845,117 @@ img {
   font-size: 0.82rem;
   color: #a8c4cc;
   line-height: 1.65;
+}
+
+/* Messenger float */
+.contact-float {
+  position: fixed;
+  right: max(var(--contact-float-inset), env(safe-area-inset-right, 0px));
+  bottom: max(var(--contact-float-inset), env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--contact-float-gap);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  pointer-events: none;
+}
+
+.contact-float-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--contact-float-size);
+  min-width: var(--contact-float-size);
+  max-width: 100%;
+  padding: 0 16px;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgb(11 61 76 / 22%);
+}
+
+.contact-float-kakao {
+  background: var(--contact-kakao);
+  color: var(--contact-kakao-ink);
+}
+
+.contact-float-kakao:hover {
+  background: #f5dc00;
+  color: var(--contact-kakao-ink);
+}
+
+.contact-float-telegram {
+  background: var(--contact-telegram);
+  color: #ffffff;
+}
+
+.contact-float-telegram:hover {
+  background: #1c8fc4;
+  color: #ffffff;
+}
+
+.contact-float-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.contact-float-label {
+  display: inline;
+}
+
+.contact-float-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .contact-float-btn {
+    padding: 0 12px;
+    font-size: 0.8125rem;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 359px) {
+  .contact-float {
+    right: max(8px, env(safe-area-inset-right, 0px));
+    bottom: max(8px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .contact-float-btn {
+    padding: 0 10px;
+  }
+
+  .contact-float-label-full {
+    display: none;
+  }
+
+  .contact-float-label-short {
+    display: inline;
+  }
+}
+
+@media (min-width: 360px) {
+  .contact-float-label-short {
+    display: none;
+  }
+}
+
+@media print {
+  .contact-float {
+    display: none;
+  }
 }
 
 /* Responsive Breakpoints (down to 320px zero-overflow) */
